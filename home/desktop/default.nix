@@ -12,6 +12,7 @@
     ./fish.nix
     ./fastfetch.nix
     ./fonts.nix
+    ./ssh.nix
   ];
 
   home.username = "nusk";
