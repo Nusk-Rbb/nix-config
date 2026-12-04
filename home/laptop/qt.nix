@@ -6,7 +6,9 @@ in
 {
   qt = {
     enable = true;
-    platformTheme.name = "gtk";
+    # `gtk` is deprecated in home-manager 26.11; it already resolved to the
+    # GTK3 platform theme plugin, so name it explicitly.
+    platformTheme.name = "gtk3";
     style.name = "kvantum";
   };
 

@@ -70,7 +70,7 @@
     prefer-no-csd = true;
 
     spawn-at-startup = [
-      { command = [ "noctalia-shell" ]; }
+      { command = [ "noctalia" ]; }
       {
         command = [
           "fcitx5"
@@ -148,8 +148,8 @@
       "XF86MonBrightnessUp".action = spawn "brightnessctl" "set" "5%+";
       "XF86MonBrightnessDown".action = spawn "brightnessctl" "set" "5%-";
 
-      "Mod+Ctrl+L".action = spawn "noctalia-shell" "ipc" "call" "lockScreen" "lock";
-      "Mod+P".action = spawn "noctalia-shell" "ipc" "call" "sessionMenu" "toggle";
+      "Mod+Ctrl+L".action = spawn "noctalia" "msg" "session" "lock";
+      "Mod+P".action = spawn "noctalia" "msg" "panel-toggle" "session";
     };
   };
 }

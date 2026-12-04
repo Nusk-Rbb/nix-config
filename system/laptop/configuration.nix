@@ -37,7 +37,14 @@
     ];
   };
 
-  programs.niri.enable = true;
+  programs.niri = {
+    enable = true;
+    # niri-flake only supplies the module/settings DSL here; take the
+    # compositor from nixpkgs so it comes out of the binary cache instead of
+    # being built from source against a pre-removal nixpkgs.
+    package = pkgs.niri;
+  };
+
   services.displayManager.sddm = {
     enable = true;
     wayland.enable = true;

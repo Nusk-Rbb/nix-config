@@ -1,4 +1,4 @@
-# NixOS desktop: niri + noctalia-shell
+# NixOS desktop: niri + noctalia
 
 ![screenshot](images/screenshot.png)
 
@@ -7,7 +7,7 @@ Flake-based NixOS configuration for two hosts (`laptop`, `desktop`), single user
 | Component        | Choice                                                                 |
 | ---------------- | ---------------------------------------------------------------------- |
 | Compositor       | [niri](https://github.com/YaLTeR/niri) (scrollable tiling Wayland)    |
-| Shell / bar      | [noctalia-shell](https://github.com/noctalia-dev/noctalia-shell)       |
+| Shell / bar      | [noctalia](https://github.com/noctalia-dev/noctalia) v5 (from nixpkgs) |
 | Terminal         | [Ghostty](https://ghostty.org)                                         |
 | Editors          | Zed, Vim                                                               |
 | Browsers         | Vivaldi, Google Chrome                                                 |
@@ -16,7 +16,7 @@ Flake-based NixOS configuration for two hosts (`laptop`, `desktop`), single user
 | Display manager  | SDDM (Wayland, pixel_sakura theme)                                     |
 | Audio            | PipeWire                                                               |
 | Input method     | fcitx5 + mozc                                                          |
-| Secure Boot      | [lanzaboote](https://github.com/nix-community/lanzaboote) v1.0.0      |
+| Secure Boot      | [lanzaboote](https://github.com/nix-community/lanzaboote) v1.1.0      |
 | Gaming           | Steam + Proton-GE                                                      |
 | VR               | WiVRn + xrizer + wayvr                                                 |
 

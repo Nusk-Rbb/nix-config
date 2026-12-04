@@ -1,24 +1,12 @@
 {
   pkgs,
   lib,
-  inputs,
   ...
 }:
 
 {
   imports = [
     ./hardware-configuration.nix
-  ];
-
-  # niri-flake 9ee3e13 builds against `libdisplay-info_0_2`, removed from
-  # nixpkgs on 2026-08-04. Re-introduce the 0.2.0 package from the pinned
-  # pre-removal nixpkgs so the compositor keeps building on unstable.
-  nixpkgs.overlays = [
-    (final: prev: {
-      inherit (inputs.nixpkgs-niri.legacyPackages.${prev.stdenv.hostPlatform.system})
-        libdisplay-info_0_2
-        ;
-    })
   ];
 
   boot.loader.systemd-boot.enable = lib.mkForce false;
@@ -59,7 +47,14 @@
     ];
   };
 
-  programs.niri.enable = true;
+  programs.niri = {
+    enable = true;
+    # niri-flake only supplies the module/settings DSL here; take the
+    # compositor from nixpkgs so it comes out of the binary cache instead of
+    # being built from source against a pre-removal nixpkgs.
+    package = pkgs.niri;
+  };
+
   services.displayManager.sddm = {
     enable = true;
     wayland.enable = true;
@@ -230,6 +225,12 @@
   };
 
   nixpkgs.config.allowUnfree = true;
+
+  # `programs.nix-ld.libraries` still ships gtk2 for Unity. 26.11 marks gtk2
+  # broken (scheduled for removal before 27.05, see nixpkgs#410814), so opt in
+  # explicitly rather than letting eval fail. Drop both this handler and the
+  # `gtk2` entry above once Unity no longer needs libgtk-x11-2.0.
+  nixpkgs.config.problems.handlers."gtk+".broken = "warn";
 
   environment.systemPackages = with pkgs; [
     vim
