@@ -20,6 +20,8 @@
   networking.hostName = "nixos";
   networking.networkmanager.enable = true;
   hardware.bluetooth.enable = true;
+  # DDC/CI（ddcutil）で外部モニターの明るさを変えるため。i2c-dev を読み込み i2c グループを作る
+  hardware.i2c.enable = true;
   services.blueman.enable = true;
   services.tailscale.enable = true;
 
@@ -124,6 +126,7 @@
       "wheel"
       "video"
       "audio"
+      "i2c"
     ];
     shell = pkgs.fish;
   };

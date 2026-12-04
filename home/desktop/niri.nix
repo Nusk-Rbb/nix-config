@@ -1,6 +1,9 @@
-{ config, ... }:
+{ config, pkgs, ... }:
 
 {
+  # noctalia の brightness.enable_ddcutil が PATH 上の ddcutil を呼ぶ（noctalia.nix）
+  home.packages = [ pkgs.ddcutil ];
+
   programs.niri.settings = {
     outputs."HDMI-A-2" = {
       mode = {
@@ -147,6 +150,12 @@
       "XF86AudioMute".action = spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle";
       "XF86MonBrightnessUp".action = spawn "brightnessctl" "set" "5%+";
       "XF86MonBrightnessDown".action = spawn "brightnessctl" "set" "5%-";
+
+      # 外部モニターの明るさ（noctalia 経由で DDC/CI、OSD 付き）: Mod+F2/F3 = 全モニター, +Shift = フォーカス中のみ
+      "Mod+F2".action = spawn "noctalia" "msg" "brightness-down" "all" "10";
+      "Mod+F3".action = spawn "noctalia" "msg" "brightness-up" "all" "10";
+      "Mod+Shift+F2".action = spawn "noctalia" "msg" "brightness-down" "current" "10";
+      "Mod+Shift+F3".action = spawn "noctalia" "msg" "brightness-up" "current" "10";
 
       "Mod+Ctrl+L".action = spawn "noctalia" "msg" "session" "lock";
       "Mod+P".action = spawn "noctalia" "msg" "panel-toggle" "session";
