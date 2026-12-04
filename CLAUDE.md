@@ -147,5 +147,5 @@ Use the SRI form (`sha256-<base64>=`) — that's what nixpkgs prefers and what
   `home/` — it errors under `useGlobalPkgs`.
 - niri's cachix (`https://niri.cachix.org`) is intentionally **not**
   preconfigured — add it via `cachix use niri` if local builds are slow.
-- The development branch for this work is `claude/nixos-desktop-setup-ZLv7v`
-  (per repo policy); push there, not `main`.
+- Work directly on `main` and push there; no feature branches or PRs needed
+  for this personal flake.
