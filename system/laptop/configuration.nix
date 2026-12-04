@@ -12,6 +12,7 @@
   networking.networkmanager.enable = true;
   hardware.bluetooth.enable = true;
   services.blueman.enable = true;
+  services.tailscale.enable = true;
 
   time.timeZone = "Asia/Tokyo";
 
