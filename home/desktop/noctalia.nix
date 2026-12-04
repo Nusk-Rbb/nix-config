@@ -13,21 +13,11 @@
       # 両モニターとも backlight を持たない外部モニターなので backend を ddcutil に固定する。
       brightness = {
         enable_ddcutil = true;
-        # 昼夜で明るさを自動切り替え（明るさの値はモニターごとに指定）
-        enable_scheduled_brightness = true;
         monitor = {
           # PX248WAVE
-          "HDMI-A-2" = {
-            backend = "ddcutil";
-            scheduled_day_brightness = 0.8;
-            scheduled_night_brightness = 0.0;
-          };
+          "HDMI-A-2".backend = "ddcutil";
           # PX27U Wave
-          "DP-2" = {
-            backend = "ddcutil";
-            scheduled_day_brightness = 0.8;
-            scheduled_night_brightness = 0.0;
-          };
+          "DP-2".backend = "ddcutil";
         };
       };
 
