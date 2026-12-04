@@ -11,6 +11,7 @@
     ./qt.nix
     ./fish.nix
     ./fastfetch.nix
+    ./fonts.nix
   ];
 
   home.username = "nusk";
