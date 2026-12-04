@@ -43,6 +43,7 @@
       { command = [ "fcitx5" "-d" ]; }
       { command = [ "xwayland-satellite" ]; }
       { command = [ "vicinae" "server" ]; }
+      { command = [ "1password" "--silent" ]; }
     ];
 
     binds = with config.lib.niri.actions; {

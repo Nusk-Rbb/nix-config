@@ -53,6 +53,8 @@
     alcom
     unityhub
     obsidian
+    _1password-gui
+    _1password-cli
   ];
 
   xdg.mimeApps = {

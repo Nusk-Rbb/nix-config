@@ -87,6 +87,12 @@
           "server"
         ];
       }
+      {
+        command = [
+          "1password"
+          "--silent"
+        ];
+      }
     ];
 
     binds = with config.lib.niri.actions; {
