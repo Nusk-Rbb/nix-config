@@ -3,6 +3,8 @@
 {
   imports = [
     ./programs.nix
+    ../shared/claude-code.nix
+    ../shared/rclone.nix
     ./niri.nix
     ./noctalia.nix
     ./ghostty.nix
