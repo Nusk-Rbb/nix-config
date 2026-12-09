@@ -67,6 +67,7 @@
               useGlobalPkgs = true;
               useUserPackages = true;
               backupFileExtension = "hm-bak";
+              startAsUserService = true;
               extraSpecialArgs = { inherit inputs; };
               users.nusk = {
                 imports = [ ./home/desktop ];
